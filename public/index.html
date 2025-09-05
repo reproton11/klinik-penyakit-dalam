@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Spesialis Penyakit Dalam</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Klinik Dalam">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Klinik Spesialis Penyakit Dalam</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="pendaftaran">Pendaftaran</a></li>
+                    <li><a href="#" class="nav-link" data-page="konsultasi">Konsultasi</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <div class="dashboard-header">
+                    <h2>Dashboard</h2>
+                    <div class="date-time">
+                        <span id="current-date"></span>
+                        <span id="current-time"></span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Pasien</h3>
+                            <p class="stat-number" id="total-pasien">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Pasien Hari Ini</h3>
+                            <p class="stat-number" id="pasien-hari-ini">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Sesi Konsultasi</h3>
+                            <p class="stat-number" id="sesi-konsultasi">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Resep Terbit</h3>
+                            <p class="stat-number" id="resep-terbit">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="recent-patients">
+                        <h3>Pasien Terbaru</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>No. Kartu</th>
+                                        <th>Nama</th>
+                                        <th>Umur</th>
+                                        <th>Jenis Kelamin</th>
+                                        <th>Tanggal Daftar</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-patients-tbody">
+                                    <tr>
+                                        <td colspan="6" class="no-data">Tidak ada data pasien</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Statistik Pasien</h3>
+                        <canvas id="patient-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pendaftaran Page -->
+            <section id="pendaftaran" class="page">
+                <div class="page-header">
+                    <h2>Pendaftaran Pasien</h2>
+                </div>
+                
+                <form id="form-pendaftaran" class="form-pendaftaran">
+                    <div class="form-section">
+                        <h3>Data Diri Pasien</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="no-kartu">No. Kartu</label>
+                                <input type="text" id="no-kartu" name="noKartu" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="nama">Nama Lengkap *</label>
+                                <input type="text" id="nama" name="nama" required>
+                                <span class="error-message" id="error-nama"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jenis-kelamin">Jenis Kelamin *</label>
+                                <select id="jenis-kelamin" name="jenisKelamin" required>
+                                    <option value="">Pilih Jenis Kelamin</option>
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                                <span class="error-message" id="error-jenis-kelamin"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="umur">Umur *</label>
+                                <input type="number" id="umur" name="umur" min="1" max="120" required>
+                                <span class="error-message" id="error-umur"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="no-hp">No. HP *</label>
+                                <input type="tel" id="no-hp" name="noHp" required>
+                                <span class="error-message" id="error-no-hp"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="petugas">Petugas Pendaftaran *</label>
+                                <select id="petugas" name="petugas" required>
+                                    <option value="">Pilih Petugas</option>
+                                    <option value="Arif">Arif</option>
+                                    <option value="Rani">Rani</option>
+                                    <option value="Nunung">Nunung</option>
+                                    <option value="Heni">Heni</option>
+                                    <option value="Maria">Maria</option>
+                                    <option value="Emy">Emy</option>
+                                    <option value="Fadil">Fadil</option>
+                                    <option value="Rayhan">Rayhan</option>
+                                </select>
+                                <span class="error-message" id="error-petugas"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Alamat Lengkap</h3>
+                        <div class="form-group">
+                            <label for="alamat">Alamat *</label>
+                            <textarea id="alamat" name="alamat" rows="2" required></textarea>
+                            <span class="error-message" id="error-alamat"></span>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="provinsi">Provinsi *</label>
+                                <select id="provinsi" name="provinsi" required>
+                                    <option value="">Pilih Provinsi</option>
+                                </select>
+                                <span class="error-message" id="error-provinsi"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="kabupaten">Kabupaten/Kota *</label>
+                                <select id="kabupaten" name="kabupaten" required disabled>
+                                    <option value="">Pilih Kabupaten/Kota</option>
+                                </select>
+                                <span class="error-message" id="error-kabupaten"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="kecamatan">Kecamatan *</label>
+                                <select id="kecamatan" name="kecamatan" required disabled>
+                                    <option value="">Pilih Kecamatan</option>
+                                </select>
+                                <span class="error-message" id="error-kecamatan"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="kelurahan">Kelurahan/Desa *</label>
+                                <select id="kelurahan" name="kelurahan" required disabled>
+                                    <option value="">Pilih Kelurahan/Desa</option>
+                                </select>
+                                <span class="error-message" id="error-kelurahan"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Data Kesehatan</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tensi">Tensi (mmHg) *</label>
+                                <input type="text" id="tensi" name="tensi" placeholder="120/80" required>
+                                <span class="error-message" id="error-tensi"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="tb">Tinggi Badan (cm) *</label>
+                                <input type="number" id="tb" name="tb" min="50" max="250" required>
+                                <span class="error-message" id="error-tb"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="bb">Berat Badan (kg) *</label>
+                                <input type="number" id="bb" name="bb" min="10" max="300" step="0.1" required>
+                                <span class="error-message" id="error-bb"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Simpan Data Pasien</button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Konsultasi Page -->
+            <section id="konsultasi" class="page">
+                <div class="page-header">
+                    <h2>Konsultasi Pasien</h2>
+                </div>
+                
+                <div class="konsultasi-container">
+                    <div class="patient-selector">
+                        <h3>Pilih Pasien</h3>
+                        <div class="search-container">
+                            <input type="text" id="search-patient" placeholder="Cari berdasarkan nama atau no. kartu...">
+                            <button class="btn-search"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="patient-list" id="patient-list">
+                            <div class="patient-item no-patient">Tidak ada data pasien</div>
+                        </div>
+                    </div>
+                    
+                    <div class="konsultasi-form" id="konsultasi-form-container">
+                        <div class="no-patient-selected">
+                            <i class="fas fa-user-injured"></i>
+                            <p>Silakan pilih pasien terlebih dahulu</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal untuk detail pasien -->
+    <div id="patient-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detail Pasien</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="patient-modal-body">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="edit-patient-btn">Edit</button>
+                <button class="btn btn-danger" id="delete-patient-btn">Hapus</button>
+                <button class="btn btn-secondary" id="export-pdf-btn">Export PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Memproses...</p>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/pendaftaran.js"></script>
+    <script src="js/konsultasi.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

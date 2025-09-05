@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: klinik-penyakit-dalam-api
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # Set this in the Render dashboard
+    disk:
+      name: uploads
+      mountPath: /usr/src/app/uploads
+      sizeGB: 1

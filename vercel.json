@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "public/index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/css/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/js/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/images/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/manifest.json",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/sw.js",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/public/index.html"
+    }
+  ],
+  "env": {
+    "API_URL": "https://your-render-app.onrender.com"
+  }
+}
